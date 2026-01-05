@@ -1,0 +1,46 @@
+# Composer
+/vendor/
+composer.lock
+
+# Drupal core and contrib (managed by Composer)
+/html/core/
+/html/modules/contrib/
+/html/themes/contrib/
+/html/profiles/contrib/
+/html/libraries/
+
+# Drupal files
+/html/sites/*/files/
+/html/sites/*/private/
+/private/
+
+# Drupal settings (local overrides)
+/html/sites/*/settings.local.php
+/html/sites/*/services.local.yml
+
+# DDEV
+/.ddev/
+
+# Environment files
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Drush
+/drush/Commands/contrib/
+
+# Node
+node_modules/
+
+# Build artifacts
+/html/sites/*/files/css/
+/html/sites/*/files/js/
+/html/sites/*/files/styles/

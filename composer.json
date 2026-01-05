@@ -1,0 +1,77 @@
+{
+    "name": "nwp/avc-project",
+    "description": "AV Commons - Project template for collaborative workflow platform",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://git.nwpcode.org/nwp/avc-project",
+    "require": {
+        "php": ">=8.1",
+        "composer/installers": "^2.0",
+        "cweagans/composer-patches": "^1.7",
+        "drupal/core-composer-scaffold": "^10.5",
+        "drupal/core-recommended": "^10.5",
+        "drush/drush": "^12 || ^13",
+        "nwp/avc": "^0.3",
+        "oomphinc/composer-installers-extender": "^2.0"
+    },
+    "conflict": {
+        "drupal/drupal": "*"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "cweagans/composer-patches": true,
+            "drupal/core-composer-scaffold": true,
+            "oomphinc/composer-installers-extender": true,
+            "phpstan/extension-installer": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "drupal-scaffold": {
+            "locations": {
+                "web-root": "html/"
+            },
+            "file-mapping": {
+                "[web-root]/sites/default/settings.php": false,
+                "[web-root]/sites/default/services.yml": false
+            }
+        },
+        "installer-paths": {
+            "html/core": ["type:drupal-core"],
+            "html/libraries/{$name}": ["type:drupal-library", "type:bower-asset", "type:npm-asset"],
+            "html/modules/contrib/{$name}": ["type:drupal-module"],
+            "html/profiles/contrib/{$name}": ["type:drupal-profile"],
+            "html/themes/contrib/{$name}": ["type:drupal-theme"],
+            "drush/Commands/contrib/{$name}": ["type:drupal-drush"]
+        },
+        "installer-types": ["npm-asset", "bower-asset"],
+        "enable-patching": true,
+        "composer-exit-on-patch-failure": true
+    },
+    "repositories": {
+        "nwp": {
+            "type": "composer",
+            "url": "https://git.nwpcode.org/api/v4/group/nwp/-/packages/composer/packages.json"
+        },
+        "drupal": {
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
+        },
+        "asset-packagist": {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "post-install-cmd": [
+            "@composer drupal:scaffold"
+        ],
+        "post-update-cmd": [
+            "@composer drupal:scaffold"
+        ]
+    }
+}
