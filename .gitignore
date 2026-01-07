@@ -9,6 +9,10 @@ composer.lock
 /html/profiles/contrib/
 /html/libraries/
 
+# Custom profiles cloned via git (nested repos)
+# These are cloned separately via profile_source in cnwp.yml
+/html/profiles/custom/avc/
+
 # Drupal files
 /html/sites/*/files/
 /html/sites/*/private/
